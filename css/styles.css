@@ -56,13 +56,3 @@
 .steps-inner ul li{
 	list-style:decimal;
 }
-
-
-
-
-#map_canvas{
-	width:600px!important;
-	height:400px!important;
-	margin:0px auto;
-	border:solid 5px #003;
-}
