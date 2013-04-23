@@ -1,20 +1,25 @@
-=== MK Google Distance Calculator (MK-GDC) ===
-Contributors: manoj_rana91986
-Tags: Google Maps Distance Calculator, Google Maps, Calculate Distance, Driving Directions, Get Directions
+=== MK Google Directions ===
+Contributors: Manoj Kumar Rana
+Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=manoj_rana91986%40live%2ecom&lc=US&item_name=MK%20Slider&no_note=0&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHostedGuest
+Tags: google maps directions,google travel directions, google driving directions, google direction, google maps and directions, directions google maps, map directions, google directions api, google driving directions api, google maps direction
 Requires at least: 3.0
-Tested up to: 3.0
-Stable tag: 1.1
+Tested up to: 3.5.1
+Stable tag: 1.2
 
-This plugin will display the distance & driving direction between two points on earth.
+Enable use of Google Directions in your WordPress blog.
 
 == Description ==
+MK Google Directions :  Enable use of Google Directions in your WordPress blog. It also give details of distance between two locations and also shows driving direction between two places.
 
-MK Google Distance Calculator: You can use the MK Google Distance Calculator Plugin to find out the distance between two points anywhere on the earth. In other words, the distance between A and B. This plugin will also provide you the approximate time taken to travel between the two locations and the Driving Direction to the destination location.
-You can get the results of the plugin in any language supported by the google direction.
+Google Maps gives you the ability to generate directions between start and end point. This plugin uses Google Maps API to embed the Google Direction to your WordPress Blog. This plugin will show the route on the map and also give detailed directions between two points.
 
-<p>Created By: Manoj Rana</p>
-<p>Email : manoj_rana91986@live.com</p>
-<p>Website: http://manojrana.co.cc/</p>
+* Shows Google driving directions on map.
+* Shows distance between two places.
+* Shows time taken to travel between two places.
+* Shows step by step driving directions.
+
+Created By: Manoj Rana
+Email : manoj.rana91986@gmail.com
 
 == Installation ==
 
@@ -22,38 +27,34 @@ You can get the results of the plugin in any language supported by the google di
 
 2. Activate the plugin through the 'Plugins' menu in WordPress.
 
-3. Under the plugins menu in the admin area you will see MK-GDC Options page. Go to this page and set the parameters according to your requirements.
+3. You can now see the "MK Google Directions" menu tab appearing in admin panel.
 
-4. Now place the [MK-GDC] shortcode on the post/page where you want the MK Google Distance Calculator to appear.
+4. Click on the "MK Google Directions" menu to go to the settings page.
 
+5. Use [MKGD] shortcode in your post/page.
 
 
 == Frequently Asked Questions ==
-
-= What is the shortcode for inserting the plugin to Post/Page? =
- You can use [MK-GDC]
-
+= Can I add plugin to posts/page = 
+Use [MKGD] shortcode.
 
 == Screenshots ==
 
-Not Available yet.
-
 
 == Changelog ==
-
- = 1.1 =
-Released on 2011/05/30
-<ul>
- <li>Plugin Configuration page added.</li>
- <li>You can set the height & width of the map.</li>
- <li>You can set the default latitude & longitude for the map.</li>
- <li>You can set the language in which you want the results to be displayed.</li>
-</ul>
-
 = 1.0 =
-Released on 2011/01/17 
-<ul>
- <li>Initial release</li>
-</ul>
+
+= 1.1 =
+* Released on 5/30/2011
+
+= 1.2 =
+* Plugin upgraded to Wordpress 3.5. 
+* Released on 04/23/2013
 
 
+== MK Post and Page Excerpts Widgets Features ==
+
+* Shows Google driving directions on map.
+* Shows distance between two places.
+* Shows time taken to travel between two places.
+* Shows step by step driving directions.
