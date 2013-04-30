@@ -1,10 +1,10 @@
 === MK Google Directions ===
 Contributors: Manoj Kumar Rana
-Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=manoj_rana91986%40live%2ecom&lc=US&item_name=MK%20Slider&no_note=0&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHostedGuest
+Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2
 Tags: google maps directions,google travel directions, google driving directions, google direction, google maps and directions, directions google maps, map directions, google directions api, google driving directions api, google maps direction
 Requires at least: 3.0
 Tested up to: 3.5.1
-Stable tag: 1.2
+Stable tag: 2.1
 
 Enable use of Google Directions in your WordPress blog.
 
@@ -47,9 +47,13 @@ Use [MKGD] shortcode.
 = 1.1 =
 * Released on 5/30/2011
 
-= 1.2 =
+= 2.0 =
 * Plugin upgraded to Wordpress 3.5. 
 * Released on 04/23/2013
+
+= 2.1 =
+* Content filter issues fixed.
+* Released on 04/30/2013
 
 
 == MK Post and Page Excerpts Widgets Features ==

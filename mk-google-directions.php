@@ -3,7 +3,7 @@
   Plugin Name: MK Google Directions
   Plugin URI: https://manojranawpblog.wordpress.com/
   Description: MK Google Direction uses Google Directions API.
-  Version: 2.0
+  Version: 2.1
   Author: Manoj Kumar
   Author URI: https://manojranawpblog.wordpress.com/
   Tags: Google Directions, Google Distance Calculator, Google Distance
@@ -75,31 +75,33 @@ function mkgd_footer() {
  */
 
 function mkgd_initialize() {
-  ?>
-  <style>
+  $output = "";
+  
+  $output .= '<style>
     #mkgd-map-canvas{
-      width: <?php echo get_option('mkgd_width', '500'); ?>px;
-      height: <?php echo get_option('mkgd_height', '500'); ?>px;
+      width: '. get_option("mkgd_width", "500"). 'px;
+      height: '. get_option("mkgd_height", "500") .'px;
     }
-  </style>
-  <div id="mkgd-wrap">
+  </style>';
+  
+  $output .= '<div id="mkgd-wrap">
     <ul class="mkgd-form">
       <li>
-        <label for="origin"><?php echo __("Origin"); ?></label>
+        <label for="origin">'. __("Origin"). '</label>
         <input id="origin" name="origin" type="text" size="50" />
       </li>
       <li>
-        <label for="destination"><?php echo __("Destination"); ?></label>
+        <label for="destination">'. __("Destination") .'</label>
         <input id="destination" name="destination" type="text" size="50" />
       </li>
       <li>
-        <input type="button" onclick="calcRoute();" name="btnMkgdSubmit" id="btnMkgdSubmit" value="<?php echo __("Get Directions"); ?>"/>
+        <input type="button" onclick="calcRoute();" name="btnMkgdSubmit" id="btnMkgdSubmit" value="'. __("Get Directions").'"/>
       </li>
     </ul><!-- End .mkgd-form -->
     <div id="mkgd-map-canvas"></div><!-- End #mkgd-map-canvas -->
     <div id="directions"></div><!-- End #directions -->
-  </div><!-- End #mkgd-wrap -->
-  <?php
+  </div><!-- End #mkgd-wrap -->';
+  return $output;
 }
 
 /*

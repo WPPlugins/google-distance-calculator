@@ -146,6 +146,26 @@ function mkgd_admin_page() {
       <?php submit_button(); ?>
 
     </form>
+    <table class="widefat">
+      <thead>
+          <tr>
+            <th>Donate to MK Google Directions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <h2>If you like the plugin, you can buy me a beer</h2>
+              <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2" title="Donate" target="_blank"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donateCC_LG.gif" alt="Donate" title="Donate" /></a>
+            </td>
+          </tr>
+        </tbody>
+        <thead>
+          <tr>
+            <th>Donate to MK Google Directions</th>
+          </tr>
+        </thead>
+    </table>
   </div><!-- .wrap -->
   <?php
 }
