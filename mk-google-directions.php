@@ -3,7 +3,7 @@
   Plugin Name: MK Google Directions
   Plugin URI: https://manojranawpblog.wordpress.com/
   Description: MK Google Direction uses Google Directions API.
-  Version: 2.1
+  Version: 2.2
   Author: Manoj Kumar
   Author URI: https://manojranawpblog.wordpress.com/
   Tags: Google Directions, Google Distance Calculator, Google Distance
@@ -45,7 +45,7 @@ function mkgd_footer() {
       var end = document.getElementById('destination').value;
       if(start == "" || end == ""){ alert("Please enter start and end points of your destination."); return false;}        
       jQuery('#directions').html('<center><br/><img src="<?php echo plugins_url('mk-google-directions/images/loader.gif') ?>" alt="Loading Directions" title="Loading Directions"/></center>');
-      jQuery.post('<?php echo plugins_url('/mkgd-ajax-handler.php', __FILE__); ?>', {origin: start, destination: end, language: '<?php echo get_option('mkgd_language', 'en'); ?>'}, function(data) {
+      jQuery.post('<?php echo plugins_url('/mkgd-ajax-handler.php', __FILE__); ?>', {origin: start, destination: end, language: '<?php echo get_option('mkgd_language', 'en'); ?>', units: '<?php echo get_option('mkgd_units', 'metric'); ?>'}, function(data) {
         jQuery('#directions').html(data);
       });
     });
@@ -65,7 +65,7 @@ function mkgd_footer() {
       map = new google.maps.Map(document.getElementById('mkgd-map-canvas'), mapOptions);
       directionsDisplay.setMap(map);
     }
-         
+           
   </script>
   <?php
 }
@@ -76,26 +76,26 @@ function mkgd_footer() {
 
 function mkgd_initialize() {
   $output = "";
-  
+
   $output .= '<style>
     #mkgd-map-canvas{
-      width: '. get_option("mkgd_width", "500"). 'px;
-      height: '. get_option("mkgd_height", "500") .'px;
+      width: ' . get_option("mkgd_width", "500") . 'px;
+      height: ' . get_option("mkgd_height", "500") . 'px;
     }
   </style>';
-  
+
   $output .= '<div id="mkgd-wrap">
     <ul class="mkgd-form">
       <li>
-        <label for="origin">'. __("Origin"). '</label>
+        <label for="origin">' . __("Origin") . '</label>
         <input id="origin" name="origin" type="text" size="50" />
       </li>
       <li>
-        <label for="destination">'. __("Destination") .'</label>
+        <label for="destination">' . __("Destination") . '</label>
         <input id="destination" name="destination" type="text" size="50" />
       </li>
       <li>
-        <input type="button" onclick="calcRoute();" name="btnMkgdSubmit" id="btnMkgdSubmit" value="'. __("Get Directions").'"/>
+        <input type="button" onclick="calcRoute();" name="btnMkgdSubmit" id="btnMkgdSubmit" value="' . __("Get Directions") . '"/>
       </li>
     </ul><!-- End .mkgd-form -->
     <div id="mkgd-map-canvas"></div><!-- End #mkgd-map-canvas -->

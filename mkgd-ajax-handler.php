@@ -3,8 +3,9 @@ if ($_POST['origin'] != "" && $_POST['destination'] != "") {
   $origin = str_replace(' ', '+', $_POST['origin']);
   $destination = str_replace(' ', '+', $_POST['destination']);
   $language = $_POST['language'];
+  $units = $_POST['units'];
 
-  $url = "http://maps.googleapis.com/maps/api/directions/json?origin=" . $origin . "&destination=" . $destination . "&sensor=false&language=" . $language;
+  $url = "http://maps.googleapis.com/maps/api/directions/json?origin=" . $origin . "&destination=" . $destination . "&sensor=false&language=" . $language . '&units=' . $units;
 
 // sendRequest
   $ch = curl_init();
@@ -15,7 +16,7 @@ if ($_POST['origin'] != "" && $_POST['destination'] != "") {
   curl_close($ch);
 
   $json = json_decode($body);
-  //echo "<pre>";  print_r($json);  echo "</pre>";
+  //echo "<pre>";print_r($json);echo "</pre>";
 
   if ($json->status != 'ZERO_RESULTS') {
     $legs = $json->routes[0]->legs[0];
@@ -29,9 +30,9 @@ if ($_POST['origin'] != "" && $_POST['destination'] != "") {
         <li><?php echo $drivingStep->html_instructions; ?></li>
         <?php
       }
-    } else{
-    echo "<h4 class=\"mkgd-error\">Google cannot find directions for the Origin and Destination addess entered by you.</h4>";
-  }
+    } else {
+      echo "<h4 class=\"mkgd-error\">Google cannot find directions for the Origin and Destination addess entered by you.</h4>";
+    }
   }
   ?>
 
