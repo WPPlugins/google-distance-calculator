@@ -3,8 +3,8 @@ Contributors: Manoj Kumar Rana
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2
 Tags: google maps directions,google travel directions, google driving directions, google direction, google maps and directions, directions google maps, map directions, google directions api, google driving directions api, google maps direction
 Requires at least: 3.0
-Tested up to: 3.8
-Stable tag: 2.2
+Tested up to: 3.9.1
+Stable tag: 2.2.1
 
 Enable use of Google Directions in your WordPress blog.
 
@@ -59,6 +59,9 @@ Use [MKGD] shortcode.
 * Unit system can be switched between Metric & Imperial. Now the distance can be get in miles or kilometers. 
 * Released on 01/20/2014
 
+= 2.2.1 =
+* Compatible on mobile devices. 
+* Released on 06/09/2014
 
 == MK Post and Page Excerpts Widgets Features ==
 
@@ -68,3 +71,4 @@ Use [MKGD] shortcode.
 * Distance can be displayed both in miles and kilometers.
 * Shows time taken to travel between two places.
 * Shows step by step driving directions.
+* Moblie devices compatible.

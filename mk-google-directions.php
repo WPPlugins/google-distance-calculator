@@ -3,7 +3,7 @@
   Plugin Name: MK Google Directions
   Plugin URI: https://manojranawpblog.wordpress.com/
   Description: MK Google Direction uses Google Directions API.
-  Version: 2.2
+  Version: 2.2.1
   Author: Manoj Kumar
   Author URI: https://manojranawpblog.wordpress.com/
   Tags: Google Directions, Google Distance Calculator, Google Distance
