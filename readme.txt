@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: google maps directions,google travel directions, google driving directions, google direction, google maps and directions, directions google maps, map directions, google directions api, google driving directions api, google maps direction
 Requires at least: 3.0
 Tested up to: 3.9.1
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 
 Enable use of Google Directions in your WordPress blog.
 
@@ -62,6 +62,11 @@ Use [MKGD] shortcode.
 = 2.2.1 =
 * Compatible on mobile devices. 
 * Released on 06/09/2014
+
+= 2.2.1 =
+* Option to set a default start location added. 
+* Hide/Show start location field according to your needs.
+* Released on 07/07/2014
 
 == MK Post and Page Excerpts Widgets Features ==
 

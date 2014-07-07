@@ -5,7 +5,7 @@
 add_action('admin_menu', 'register_mkgd_menu_page');
 
 function register_mkgd_menu_page() {
-  add_menu_page('MK Google Directions Settings', 'MK Google Directions', 'add_users', 'mkgdAdminPage', 'mkgd_admin_page', plugins_url('mk-google-directions/images/mk16.png'), 99);
+  add_menu_page('MK Google Directions Settings', 'MK Google Directions', 'add_users', 'mkgdAdminPage', 'mkgd_admin_page', plugins_url('google-distance-calculator/images/mk16.png'), 99);
 }
 
 /*
@@ -17,10 +17,24 @@ function mkgd_register_settings() {
   //register our settings
   register_setting('mkgd-settings-group', 'mkgd_latitude');
   register_setting('mkgd-settings-group', 'mkgd_longitude');
+  register_setting('mkgd-settings-group', 'mkgd_default_start_point');
+  register_setting('mkgd-settings-group', 'mkgd_show_start_point');
   register_setting('mkgd-settings-group', 'mkgd_language');
   register_setting('mkgd-settings-group', 'mkgd_units');
   register_setting('mkgd-settings-group', 'mkgd_width');
   register_setting('mkgd-settings-group', 'mkgd_height');
+}
+
+/*
+ * Load Admin Scripts
+ */
+add_action('admin_enqueue_scripts', 'mkgd_admin_scripts');
+
+function mkgd_admin_scripts() {
+  wp_enqueue_script('mkgd-google-maps', 'https://maps.googleapis.com/maps/api/js?v=3.exp&sensor=false&libraries=places', array(), '3.0', true);
+  wp_enqueue_script('mkgd-admin-google-maps', plugins_url('google-distance-calculator/js/mkgd-admin-google-map.js'), array(), '1.0', true);
+  wp_register_style('mkgd-google-maps-css', 'https://fonts.googleapis.com/css?family=Roboto:300,400,500', false, '1.0.0');
+  wp_enqueue_style('mkgd-google-maps-css');
 }
 
 /*
@@ -97,7 +111,7 @@ function mkgd_admin_page() {
       <table class="widefat">
         <thead>
           <tr>
-            <th>MK Google Directions configurations</th>
+            <th>MK Google Directions Configurations</th>
           </tr>
         </thead>
         <tbody>
@@ -113,6 +127,20 @@ function mkgd_admin_page() {
                   <td><label for="longitude">Longitude: </label></td>
                   <td><input type="text" value="<?php echo get_option('mkgd_longitude', '-79.3816667'); ?>" size="33" name="mkgd_longitude"></td>
                   <td><small>Default longitudes for the Google Map <a href="http://itouchmap.com/latlong.html" title="Help" target="_blank" rel="nofollow"><strong>Help?</strong></a></small></td>
+                </tr>
+                <tr>
+                  <td><label for="mkgd_default_start_point">Set Start Location: </label></td>
+                  <td>
+                    <input id="autocomplete" placeholder="Enter start location" onFocus="geolocate()" type="text" name="mkgd_default_start_point" value="<?php echo get_option('mkgd_default_start_point'); ?>" size="33" />
+                  </td>
+                  <td><small>This will be used as default start location.</small></td>
+                </tr>
+                <tr>
+                  <td><label for="mkgd_show_start_point">Hide Start Location: </label></td>
+                  <td>                    
+                    <input type="checkbox" name="mkgd_show_start_point" value="1" <?php echo get_option('mkgd_show_start_point') == 1 ? 'checked="checked"' : ''; ?>/>
+                  </td>
+                  <td><small>Hide start location field.</small></td>
                 </tr>
                 <tr>
                   <td><label for="language">Language: </label></td>
@@ -155,7 +183,7 @@ function mkgd_admin_page() {
         </tbody>
         <tfoot>
           <tr>
-            <th>MK Google Directions configurations</th>
+            <th>MK Google Directions Configurations</th>
           </tr>
         </tfoot>
       </table>
