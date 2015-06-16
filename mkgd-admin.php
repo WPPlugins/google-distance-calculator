@@ -19,6 +19,8 @@ function mkgd_register_settings() {
   register_setting('mkgd-settings-group', 'mkgd_longitude');
   register_setting('mkgd-settings-group', 'mkgd_default_start_point');
   register_setting('mkgd-settings-group', 'mkgd_show_start_point');
+  register_setting('mkgd-settings-group', 'mkgd_default_destination_point');
+  register_setting('mkgd-settings-group', 'mkgd_show_destination_point');
   register_setting('mkgd-settings-group', 'mkgd_language');
   register_setting('mkgd-settings-group', 'mkgd_units');
   register_setting('mkgd-settings-group', 'mkgd_width');
@@ -131,7 +133,7 @@ function mkgd_admin_page() {
                 <tr>
                   <td><label for="mkgd_default_start_point">Set Start Location: </label></td>
                   <td>
-                    <input id="autocomplete" placeholder="Enter start location" onFocus="geolocate()" type="text" name="mkgd_default_start_point" value="<?php echo get_option('mkgd_default_start_point'); ?>" size="33" />
+                    <input id="autocomplete_1" placeholder="Enter start location" onFocus="geolocate()" type="text" name="mkgd_default_start_point" value="<?php echo get_option('mkgd_default_start_point'); ?>" size="33" />
                   </td>
                   <td><small>This will be used as default start location.</small></td>
                 </tr>
@@ -141,6 +143,20 @@ function mkgd_admin_page() {
                     <input type="checkbox" name="mkgd_show_start_point" value="1" <?php echo get_option('mkgd_show_start_point') == 1 ? 'checked="checked"' : ''; ?>/>
                   </td>
                   <td><small>Hide start location field.</small></td>
+                </tr>
+                <tr>
+                  <td><label for="mkgd_default_destination_point">Set Destination Location: </label></td>
+                  <td>
+                    <input id="autocomplete_2" placeholder="Enter destination location" onFocus="geolocate()" type="text" name="mkgd_default_destination_point" value="<?php echo get_option('mkgd_default_destination_point'); ?>" size="33" />
+                  </td>
+                  <td><small>This will be used as default destination location.</small></td>
+                </tr>  
+                <tr>
+                  <td><label for="mkgd_show_destination_point">Hide Destination Location: </label></td>
+                  <td>                    
+                    <input type="checkbox" name="mkgd_show_destination_point" value="1" <?php echo get_option('mkgd_show_destination_point') == 1 ? 'checked="checked"' : ''; ?>/>
+                  </td>
+                  <td><small>Hide destination location field.</small></td>
                 </tr>
                 <tr>
                   <td><label for="language">Language: </label></td>

@@ -3,10 +3,10 @@
   Plugin Name: MK Google Directions
   Plugin URI: https://manojranawpblog.wordpress.com/
   Description: MK Google Direction uses Google Directions API. It enables use of Google Directions in your WordPress blog. It also give details of distance between two locations and also shows driving direction between two places. Use shortcode [MKGD] in page/post to use this plugin
-  Version: 2.2.2
+  Version: 2.2.3
   Author: Manoj Kumar
   Author URI: https://manojranawpblog.wordpress.com/
-  Tags: Google Directions, Google Distance Calculator, Google Distance
+  Tags: Google Directions, Google Distance Calculator, Google Distance, Google Maps, Google Maps API
  */
 
 global $wp_version;
@@ -71,6 +71,17 @@ function mkgd_footer() {
 
   </script>
   <?php
+  // If start and destination are set
+  if ((get_option('mkgd_show_start_point') == 1) && (get_option('mkgd_show_start_point') == 1)) {
+    ?>
+    <script type="text/javascript">
+      jQuery("document").ready(function() {
+        calcRoute();
+        jQuery("#btnMkgdSubmit").trigger('click');
+      });
+    </script>
+    <?php
+  }
 }
 
 /*
@@ -88,20 +99,25 @@ function mkgd_initialize() {
   </style>';
 
   $output .= '<div id="mkgd-wrap"><ul class="mkgd-form">';
+  // Hide/Show start location
   if (get_option('mkgd_show_start_point') == 1) {
     $output .= '<input id = "origin" name = "origin" value = "' . get_option('mkgd_default_start_point') . '" type = "hidden"/>';
   } else {
     $output .= '<li><label for = "origin">' . __("Origin") . '</label><input id = "origin" name = "origin" value = "' . get_option('mkgd_default_start_point') . '" type = "text" size = "50" /></li>';
   }
-
-  $output .= '<li>
-        <label for="destination">' . __("Destination") . '</label>
-        <input id="destination" name="destination" type="text" size="50" />
-      </li>
-      <li>
-        <input type="button" onclick="calcRoute();" name="btnMkgdSubmit" id="btnMkgdSubmit" value="' . __("Get Directions") . '"/>
-      </li>
-    </ul><!-- End .mkgd-form -->
+  // Hide/Show destination location
+  if (get_option('mkgd_show_destination_point') == 1) {
+    $output .= '<input id = "destination" name = "destination" value = "' . get_option('mkgd_default_destination_point') . '" type = "hidden"/>';
+  } else {
+    $output .= '<li><label for="destination">' . __("Destination") . '</label><input id="destination" name="destination" type="text" size="50" value = "' . get_option('mkgd_default_destination_point') . '" /></li>';
+  }
+  // Show/Hide Button
+  if ((get_option('mkgd_show_start_point') == 1) && (get_option('mkgd_show_start_point') == 1)) {
+    $output .= '<input type="hidden" name="btnMkgdSubmit" id="btnMkgdSubmit" value="' . __("Get Directions") . '"/>';
+  } else {
+    $output .= '<li><input type="button" onclick="calcRoute();" name="btnMkgdSubmit" id="btnMkgdSubmit" value="' . __("Get Directions") . '"/></li>';
+  }
+  $output .= '</ul><!-- End .mkgd-form -->
     <div id="mkgd-map-canvas"></div><!-- End #mkgd-map-canvas -->
     <div id="directions"></div><!-- End #directions -->
   </div><!-- End #mkgd-wrap -->';
