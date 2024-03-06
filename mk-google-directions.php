@@ -3,7 +3,7 @@
   Plugin Name: MK Google Directions
   Plugin URI: http://www.webtamarin.com/wordpress-plugins/mk-google-directions/
   Description: MK Google Direction uses Google Directions API. It enables use of Google Directions in your WordPress blog. It also give details of distance between two locations and also shows driving direction between two places. Use shortcode [MKGD] in page/post to use this plugin
-  Version: 3.0  
+  Version: 3.1  
   Author: Web Tamarin
   Author URI: http://www.webtamarin.com/
   Tags: Google Directions, Google Distance Calculator, Google Distance, Google Maps, Google Maps API

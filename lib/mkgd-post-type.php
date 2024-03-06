@@ -49,6 +49,7 @@ function wpdocs_codex_book_init()
         'hierarchical' => false,
         'menu_position' => null,
         'supports' => array('title'),
+        'menu_icon' => 'dashicons-location-alt',
     );
 
     register_post_type('mkgd', $args);
@@ -56,56 +57,12 @@ function wpdocs_codex_book_init()
 
 add_action('init', 'wpdocs_codex_book_init');
 
-/*
- * Define post mets boxes
- */
-/*
-add_action( 'carbon_fields_register_fields', 'mkgd_attach_post_options' );
-function mkgd_attach_post_options() {
 
-Container::make( 'post_meta', 'Map Data' )
-->set_context('carbon_fields_after_title')
-->set_priority('high')
-->where( 'post_type', '=', 'mkgd' )
-->add_fields( array(
-
-Field::make( 'separator', 'crb_separator', __( 'Separator' ) ),
-
-Field::make( 'text', 'mkgd_lat', __( 'Latitude' ) )
-->set_help_text( 'Default Latitude for Google Map' )
-->set_required( true )
-->set_width( 50 ),
-
-Field::make( 'text', 'mkgd_lng', __( 'Longitude' ) )
-->set_help_text( 'Default Latitude for Google Map' )
-->set_required( true )
-->set_width( 50 ),
-
-Field::make( 'text', 'mkgd_start_origin', __( 'Origin' ) )
-->set_help_text( 'Set location of origin' )
-->set_required( true )
-->set_width( 50 ),
-
-Field::make( 'text', 'mkgd_end_dest', __( 'Destination' ) )
-->set_help_text( 'Set location of destination' )
-->set_required( true )
-->set_width( 50 ),
-
-));
-
-Container::make( 'theme_options', __( 'Settings' ) )
-->set_page_parent( 'edit.php?post_type=mkgd' ) // identificator of the "Appearance" admin section
-->add_fields( array(
-Field::make( 'text', 'mkgd_gmaps_key', __( 'Google Maps API Key' ) )
-) );
-}
- */
-
-add_action('cmb2_admin_init', 'yourprefix_register_demo_metabox');
+add_action('cmb2_admin_init', 'mkgd_register_metabox');
 /**
  * Hook in and add a demo metabox. Can only happen on the 'cmb2_admin_init' or 'cmb2_init' hook.
  */
-function yourprefix_register_demo_metabox()
+function mkgd_register_metabox()
 {
     $prefix = "mkgd_";
     /**
@@ -117,19 +74,6 @@ function yourprefix_register_demo_metabox()
         'object_types' => array('mkgd'), // Post type
     ));
 
-    /*$mkgd_fields->add_field( array(
-    'name'       => esc_html__( 'Latitude', 'cmb2' ),
-    'desc'       => esc_html__( 'Default latitude for Google map', 'cmb2' ),
-    'id'         => $prefix.'lat',
-    'type'       => 'text_medium',
-    ) );
-
-    $mkgd_fields->add_field( array(
-    'name'       => esc_html__( 'Longitude', 'cmb2' ),
-    'desc'       => esc_html__( 'Default longitude for Google map', 'cmb2' ),
-    'id'         => $prefix.'lng',
-    'type'       => 'text_medium',
-    ) );*/
 
     $mkgd_fields->add_field(array(
         'name' => esc_html__('Origin', 'cmb2'),
@@ -236,9 +180,6 @@ function mkgd_side_metabox()
  * Create Donation Meta Box
  */
 add_action('cmb2_admin_init', 'mkgd_donation_metabox');
-/**
- * Hook in and add a demo metabox. Can only happen on the 'cmb2_admin_init' or 'cmb2_init' hook.
- */
 function mkgd_donation_metabox()
 {
     $prefix = "mkgd_";
@@ -252,9 +193,7 @@ function mkgd_donation_metabox()
         $post_id = $_POST['post_ID'];
     }
 
-    /**
-     * Sample metabox to demonstrate each field type included
-     */
+    
     $mkgd_side_meta_fields = new_cmb2_box(array(
         'id' => $prefix . 'donation-metabox',
         'title' => esc_html__('DONATE', 'cmb2'),
@@ -295,6 +234,7 @@ function mkgd_settings_page()
         'menu_title' => esc_html__('Settings', 'cmb2'),
         'parent_slug' => 'edit.php?post_type=mkgd',
         'option_key' => $prefix . 'settings', // The option key and admin menu page slug.
+        'save_button'     => esc_html__( 'Save', 'cmb2' ),
 
     ));
 
@@ -395,12 +335,12 @@ function mkgd_settings_page()
             'zu' => __('Zulu', 'cmb2'),
         ),
     ));
-    $mkgd_settings->add_field(array(
-        'name' => esc_html__('If you like the plugin, you can buy me a beer : <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2" title="Donate" target="_blank"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donateCC_LG.gif" alt="Donate" title="Donate" /></a>', 'cmb2'),
-        'desc' => esc_html__('', 'cmb2'),
+    /*$mkgd_settings->add_field(array(
+        'name' => '',//esc_html__('If you like the plugin, you can buy me a beer', 'cmb2'),
+        'desc' => '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2" title="Donate" target="_blank"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donateCC_LG.gif" alt="Donate" title="Donate" /></a>',
         'id' => $prefix . 's',
         'type' => 'title',
-    ));
+    ));*/
 }
 
 
