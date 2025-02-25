@@ -3,7 +3,7 @@
   Plugin Name: MK Google Directions
   Plugin URI: http://www.webtamarin.com/wordpress-plugins/mk-google-directions/
   Description: MK Google Direction uses Google Directions API. It enables use of Google Directions in your WordPress blog. It also give details of distance between two locations and also shows driving direction between two places. Use shortcode [MKGD] in page/post to use this plugin
-  Version: 3.1  
+  Version: 3.1.1  
   Author: Web Tamarin
   Author URI: http://www.webtamarin.com/
   Tags: Google Directions, Google Distance Calculator, Google Distance, Google Maps, Google Maps API
@@ -50,24 +50,24 @@ function mkgd_stortcode( $atts ) {
   $mapID = $settings->id.rand(1,100);
 
   $html ='<div class="mkgd-wrap"><div class="mkg-header">';
-  $html .= ($settings->hide_origin == 'on')?'<input type="hidden" id="txtSource-'.$mapID.'" value="'.$settings->origin.'" />':'Origin: <input type="text" id="txtSource-'.$mapID.'" value="'.$settings->origin.'" />';
+  $html .= ($settings->hide_origin == 'on')?'<input type="hidden" id="txtSource-'.esc_attr($mapID).'" value="'.$settings->origin.'" />':'Origin: <input type="text" id="txtSource-'.esc_attr($mapID).'" value="'.$settings->origin.'" />';
 
           //$html .= '&nbsp; ';
-          $html .= ($settings->hide_destination == 'on')?'<input type="hidden" id="txtDestination-'.$mapID.'" value="'.$settings->destination.'" />':'&nbsp;Destination: <input type="text" id="txtDestination-'.$mapID.'" value="'.$settings->destination.'" />';
-          $html .= ($settings->hide_origin == 'on' && $settings->hide_destination == 'on')?'<strong>Origin:</strong> '.$settings->origin.' <strong></br>Destination:</strong> '.$settings->destination : '&nbsp;<input type="button" value="Get Route" onclick="GetRoute('.$mapID.', \''.$settings->unit_system.'\')" />';
+          $html .= ($settings->hide_destination == 'on')?'<input type="hidden" id="txtDestination-'.esc_attr($mapID).'" value="'.$settings->destination.'" />':'&nbsp;Destination: <input type="text" id="txtDestination-'.esc_attr($mapID).'" value="'.$settings->destination.'" />';
+          $html .= ($settings->hide_origin == 'on' && $settings->hide_destination == 'on')?'<strong>Origin:</strong> '.$settings->origin.' <strong></br>Destination:</strong> '.$settings->destination : '&nbsp;<input type="button" value="Get Route" onclick="GetRoute('.esc_attr($mapID).', \''.$settings->unit_system.'\')" />';
           $html .= '<hr />';
           $html .= '<div class="mkgd-body">
-          <div class="mkgdMap" id="dvMap-'.$mapID.'" style="width: '.$settings->width.'px; height: '.$settings->height.'px"></div>
-          <div class="mkgdDirections" id="dvPanel-'.$mapID.'" class="dvPanel" style="width: '.$settings->width.'px; height: '.$settings->height.'px;overflow-y:scroll;"></div>
+          <div class="mkgdMap" id="dvMap-'.esc_attr($mapID).'" style="width: '.$settings->width.'px; height: '.$settings->height.'px"></div>
+          <div class="mkgdDirections" id="dvPanel-'.esc_attr($mapID).'" class="dvPanel" style="width: '.$settings->width.'px; height: '.$settings->height.'px;overflow-y:scroll;"></div>
           </div>';
           $html .= '</div>';
           $html .= '</div>';
 $html .='<script>
   google.maps.event.addDomListener(window, "load", function () {
-  new google.maps.places.SearchBox(document.getElementById("txtSource-'.$mapID.'"));
-  new google.maps.places.SearchBox(document.getElementById("txtDestination-'.$mapID.'"));
+  new google.maps.places.SearchBox(document.getElementById("txtSource-'.esc_attr($mapID).'"));
+  new google.maps.places.SearchBox(document.getElementById("txtDestination-'.esc_attr($mapID).'"));
   directionsDisplay = new google.maps.DirectionsRenderer({ "draggable": true });
-  GetRoute("'.$mapID.'", "'.$settings->unit_system.'");
+  GetRoute("'.esc_attr($mapID).'", "'.$settings->unit_system.'");
 });
 </script>';
 

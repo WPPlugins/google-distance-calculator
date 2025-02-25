@@ -3,8 +3,8 @@ Contributors: Manoj Kumar Rana
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2
 Tags: google maps directions,google travel directions, google driving directions, google direction, google maps and directions, directions google maps, map directions, google directions api, google driving directions api, google maps direction
 Requires at least: 6.0
-Tested up to: 6.4.3
-Stable tag: 3.1
+Tested up to: 6.7.2
+Stable tag: 3.1.1
 
 Enable use of Google Directions in your WordPress blog.
 
@@ -88,6 +88,10 @@ To view screenshots of MK Google Directions [Click here](http://www.webtamarin.c
 = 3.1 =
 * Fixed some CSS and coding bugs.
 * Released on 03/06/2024
+
+= 3.1.1 =
+* Fixed stored cross-site scripting vulnerability .
+* Released on 02/25/2025
 
 == MK Google Directions Features ==
 
