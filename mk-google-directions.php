@@ -3,7 +3,7 @@
   Plugin Name: MK Google Directions
   Plugin URI: http://www.webtamarin.com/wordpress-plugins/mk-google-directions/
   Description: MK Google Direction uses the Google Routes API. It enables use of Google directions in your WordPress blog. It also give details of distance between two locations and also shows driving direction between two places. Use shortcode [MKGD] in page/post to use this plugin
-  Version: 4.0.0
+  Version: 4.0.1
   Requires at least: 6.0
   Requires PHP: 7.4
   Author: Web Tamarin
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MKGD_VERSION', '4.0.0' );
+define( 'MKGD_VERSION', '4.0.1' );
 
 require_once __DIR__ . '/mkgd-bootstrap.php';
 

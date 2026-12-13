@@ -1,10 +1,10 @@
 === MK Google Directions ===
 Contributors: manoj_rana91986
-Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2
+Donate link: https://www.paypal.com/ncp/payment/WE93R3M6KJXWQ
 Tags: google maps, directions, distance calculator, routes, driving directions
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 4.0.0
+Stable tag: 4.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -70,10 +70,16 @@ No. Route dragging was removed in 4.0.0.
 
 == Upgrade Notice ==
 
+= 4.0.1 =
+Updates the PayPal donate link. No changes to your maps or settings.
+
 = 4.0.0 =
 Requires the Routes API and Places API (New). Routes can no longer be dragged.
 
 == Changelog ==
+
+= 4.0.1 =
+* Updated the PayPal donate link.
 
 = 4.0.0 =
 * Moved to the Google Routes API and Places API (New).

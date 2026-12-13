@@ -197,7 +197,7 @@ function mkgd_donation_metabox()
 
     $mkgd_side_meta_fields->add_field(array(
         'name' => esc_html__('If you like the plugin, you can buy me a beer !!!', 'mkgd'),
-        'desc' => '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2" title="Donate" target="_blank"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donateCC_LG.gif" alt="Donate" title="Donate" /></a>',        
+        'desc' => '<a href="https://www.paypal.com/ncp/payment/WE93R3M6KJXWQ" title="Donate" target="_blank"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donateCC_LG.gif" alt="Donate" title="Donate" /></a>',        
         'id' => $prefix . 'donate',
         'type' => 'title',
     ));
@@ -337,7 +337,7 @@ function mkgd_settings_page()
     ));
     /*$mkgd_settings->add_field(array(
         'name' => '',//esc_html__('If you like the plugin, you can buy me a beer', 'mkgd'),
-        'desc' => '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7N283YV4KLEQ2" title="Donate" target="_blank"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donateCC_LG.gif" alt="Donate" title="Donate" /></a>',
+        'desc' => '<a href="https://www.paypal.com/ncp/payment/WE93R3M6KJXWQ" title="Donate" target="_blank"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donateCC_LG.gif" alt="Donate" title="Donate" /></a>',
         'id' => $prefix . 's',
         'type' => 'title',
     ));*/
